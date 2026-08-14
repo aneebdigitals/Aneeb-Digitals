@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aneeb Digitals | Shopify Store Builder & E-commerce Marketing</title>
+<meta name="description" content="Aneeb Digitals — Shopify store setup, social media marketing & management, Meta & TikTok Ads. Helping brands launch and grow online.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#14161f;
+    --ink-2:#1c1f2b;
+    --bone:#f1ece0;
+    --bone-2:#e8e1d1;
+    --charcoal:#23242b;
+    --gold:#c9a24b;
+    --gold-soft:#e2c988;
+    --rec:#e14b3d;
+    --stone:#8b8676;
+    --line:rgba(241,236,224,0.14);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bone);
+    color:var(--charcoal);
+    font-family:'Inter',sans-serif;
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,.display{
+    font-family:'Fraunces',serif;
+    letter-spacing:-0.01em;
+  }
+  .mono{
+    font-family:'JetBrains Mono',monospace;
+    letter-spacing:0.02em;
+  }
+  a{color:inherit;text-decoration:none;}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px;}
+  ::selection{background:var(--gold-soft);color:var(--ink);}
+
+  /* NAV */
+  nav{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    background:rgba(20,22,31,0.92);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  nav .wrap{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:16px 24px;
+  }
+  .logo{
+    color:var(--bone);font-size:15px;font-weight:600;
+    display:flex;align-items:center;gap:8px;
+  }
+  .logo .dot{width:7px;height:7px;border-radius:50%;background:var(--rec);
+    box-shadow:0 0 0 3px rgba(225,75,61,0.2);}
+  nav ul{display:flex;gap:28px;list-style:none;}
+  nav ul li a{
+    color:var(--stone);font-size:13px;font-weight:500;
+    transition:color .2s;
+  }
+  nav ul li a:hover{color:var(--bone);}
+  @media(max-width:640px){nav ul{display:none;}}
+
+  /* HERO */
+  header.hero{
+    background:
+      radial-gradient(ellipse 80% 60% at 70% 0%, rgba(201,162,75,0.14), transparent 60%),
+      var(--ink);
+    color:var(--bone);
+    padding:150px 0 100px;
+    position:relative;
+    overflow:hidden;
+    border-bottom:1px solid var(--line);
+  }
+  .rec-badge{
+    display:inline-flex;align-items:center;gap:10px;
+    border:1px solid var(--line);
+    border-radius:999px;
+    padding:7px 16px 7px 12px;
+    font-size:12px;color:var(--bone);
+    margin-bottom:32px;
+    background:rgba(255,255,255,0.02);
+  }
+  .rec-badge .rec-dot{
+    width:8px;height:8px;border-radius:50%;background:var(--rec);
+    animation:pulse 1.4s infinite;
+  }
+  @keyframes pulse{
+    0%,100%{opacity:1;}
+    50%{opacity:.35;}
+  }
+  header.hero h1{
+    font-size:clamp(38px,6.5vw,68px);
+    font-weight:600;
+    max-width:760px;
+    line-height:1.06;
+  }
+  header.hero h1 em{
+    font-style:italic;font-weight:500;color:var(--gold-soft);
+  }
+  header.hero p.lead{
+    margin-top:26px;
+    max-width:520px;
+    font-size:17px;
+    color:#b9b4a5;
+  }
+  .hero-actions{
+    margin-top:40px;
+    display:flex;gap:16px;flex-wrap:wrap;
+  }
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:13px 26px;
+    border-radius:4px;
+    font-size:14px;font-weight:600;
+    transition:transform .15s ease, background .2s;
+  }
+  .btn-primary{
+    background:var(--gold);color:var(--ink);
+  }
+  .btn-primary:hover{transform:translateY(-2px);background:var(--gold-soft);}
+  .btn-ghost{
+    border:1px solid var(--line);color:var(--bone);
+  }
+  .btn-ghost:hover{border-color:var(--gold-soft);color:var(--gold-soft);}
+
+  .hero-meta{
+    margin-top:64px;
+    display:flex;gap:40px;flex-wrap:wrap;
+    padding-top:28px;
+    border-top:1px solid var(--line);
+    font-family:'JetBrains Mono',monospace;
+    font-size:12px;
+    color:var(--stone);
+  }
+  .hero-meta b{color:var(--gold-soft);display:block;font-size:20px;font-family:'Fraunces',serif;font-weight:600;margin-bottom:2px;}
+
+  /* SECTION LABEL */
+  .eyebrow{
+    font-family:'JetBrains Mono',monospace;
+    font-size:12px;
+    color:var(--gold);
+    text-transform:uppercase;
+    letter-spacing:0.12em;
+    margin-bottom:14px;
+    display:flex;align-items:center;gap:10px;
+  }
+  .eyebrow::before{
+    content:'';width:20px;height:1px;background:var(--gold);
+  }
+
+  section{padding:96px 0;}
+  section h2{
+    font-size:clamp(28px,4vw,40px);
+    font-weight:600;
+    max-width:560px;
+    color:var(--ink);
+  }
+
+  /* ABOUT */
+  .about-grid{
+    display:grid;grid-template-columns:1fr 1fr;gap:60px;
+    margin-top:48px;align-items:start;
+  }
+  @media(max-width:800px){.about-grid{grid-template-columns:1fr;}}
+  .about-grid p{color:var(--charcoal);font-size:15.5px;margin-bottom:16px;color:#4a4a45;}
+  .credit-card{
+    background:var(--ink);color:var(--bone);
+    border-radius:6px;padding:26px;
+    font-size:14px;
+  }
+  .credit-card .mono{color:var(--gold-soft);font-size:11px;text-transform:uppercase;letter-spacing:0.1em;display:block;margin-bottom:10px;}
+
+  /* SERVICES */
+  .services{background:var(--ink);color:var(--bone);}
+  .services h2{color:var(--bone);}
+  .service-grid{
+    margin-top:56px;
+    display:grid;grid-template-columns:repeat(3,1fr);gap:1px;
+    background:var(--line);
+    border:1px solid var(--line);
+  }
+  @media(max-width:800px){.service-grid{grid-template-columns:1fr;}}
+  .service-card{
+    background:var(--ink);padding:36px 30px;
+  }
+  .service-card .num{
+    font-family:'JetBrains Mono',monospace;color:var(--gold);font-size:12px;margin-bottom:20px;display:block;
+  }
+  .service-card h3{font-size:20px;font-weight:500;margin-bottom:12px;}
+  .service-card p{font-size:14px;color:var(--stone);}
+
+  /* PORTFOLIO */
+  .portfolio-item{
+    display:grid;grid-template-columns:1fr 1fr;gap:48px;
+    align-items:center;
+    padding:56px 0;
+    border-bottom:1px solid var(--bone-2);
+  }
+  .portfolio-item:last-child{border-bottom:none;}
+  @media(max-width:800px){.portfolio-item{grid-template-columns:1fr;}}
+  .portfolio-item.reverse .mock{order:2;}
+  @media(max-width:800px){.portfolio-item.reverse .mock{order:0;}}
+  .mock{
+    background:var(--ink);
+    border-radius:8px;
+    aspect-ratio:16/11;
+    position:relative;
+    overflow:hidden;
+    box-shadow:0 20px 50px -20px rgba(20,22,31,0.4);
+  }
+  .mock .browser-bar{
+    height:28px;background:var(--ink-2);
+    display:flex;align-items:center;gap:6px;padding:0 12px;
+    border-bottom:1px solid var(--line);
+  }
+  .mock .browser-bar span{width:7px;height:7px;border-radius:50%;background:#3a3d4a;}
+  .mock .store-face{
+    padding:24px;
+    display:flex;flex-direction:column;gap:10px;height:calc(100% - 28px);
+  }
+  .mock .store-face .brand{font-family:'Fraunces',serif;color:var(--gold-soft);font-size:15px;}
+  .mock .swatch{background:linear-gradient(135deg,var(--bone-2),transparent);border-radius:4px;flex:1;}
+  .portfolio-text .tag{
+    font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--stone);
+    text-transform:uppercase;letter-spacing:0.08em;
+  }
+  .portfolio-text h3{font-size:26px;margin:10px 0 14px;}
+  .portfolio-text p{color:#4a4a45;font-size:15px;margin-bottom:16px;}
+  .feature-list{list-style:none;font-size:13.5px;color:#4a4a45;}
+  .feature-list li{padding:5px 0;display:flex;gap:10px;align-items:baseline;}
+  .feature-list li::before{content:'—';color:var(--gold);flex-shrink:0;}
+
+  /* BUILD LOG TICKER */
+  .ticker-wrap{
+    background:var(--bone-2);
+    border-top:1px solid rgba(35,36,43,0.08);
+    border-bottom:1px solid rgba(35,36,43,0.08);
+    padding:18px 0;
+    overflow:hidden;
+    white-space:nowrap;
+  }
+  .ticker{
+    display:inline-block;
+    font-family:'JetBrains Mono',monospace;
+    font-size:13px;
+    color:var(--charcoal);
+    animation:scroll 32s linear infinite;
+  }
+  .ticker span{margin-right:56px;}
+  .ticker span b{color:var(--rec);}
+  @keyframes scroll{
+    from{transform:translateX(0);}
+    to{transform:translateX(-50%);}
+  }
+
+  /* CONTACT */
+  .contact{background:var(--ink);color:var(--bone);text-align:center;}
+  .contact h2{color:var(--bone);margin:0 auto;text-align:center;}
+  .contact p.lead{color:var(--stone);max-width:460px;margin:18px auto 0;}
+  .contact-links{
+    margin-top:48px;
+    display:flex;justify-content:center;gap:14px;flex-wrap:wrap;
+  }
+  .contact-links a{
+    border:1px solid var(--line);
+    border-radius:999px;
+    padding:11px 22px;
+    font-size:13.5px;
+    transition:all .2s;
+  }
+  .contact-links a:hover{border-color:var(--gold-soft);color:var(--gold-soft);}
+
+  footer{
+    background:var(--ink);color:var(--stone);
+    text-align:center;padding:32px 0 40px;
+    font-size:12.5px;
+    border-top:1px solid var(--line);
+  }
+  footer .mono{color:var(--gold-soft);}
+
+  .reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease, transform .6s ease;}
+  .reveal.show{opacity:1;transform:translateY(0);}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="logo"><span class="dot"></span>ANEEB DIGITALS</div>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#portfolio">Portfolio</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="rec-badge"><span class="rec-dot"></span><span class="mono" id="rec-timer">REC 00:00:00 — BUILDING IN PUBLIC</span></div>
+    <h1>Stores built.<br>Traffic driven.<br><em>Brands launched.</em></h1>
+    <p class="lead">Shopify store setup, social media marketing & management, and Meta & TikTok Ads — helping small brands go from idea to online store, documented daily.</p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn btn-primary">Start a project</a>
+      <a href="#portfolio" class="btn btn-ghost">View portfolio</a>
+    </div>
+    <div class="hero-meta">
+      <div><b>2</b>Stores shipped</div>
+      <div><b>5</b>Platforms, one handle</div>
+      <div><b>Daily</b>Build-in-public log</div>
+    </div>
+  </div>
+</header>
+
+<section id="about">
+  <div class="wrap">
+    <div class="eyebrow">About</div>
+    <h2>A store builder, not a coder — and that's the point.</h2>
+    <div class="about-grid">
+      <div>
+        <p>I'm Aneeb, a Shopify Store Builder based in Gujranwala, Pakistan. I set up complete, sales-ready stores using themes and apps — no custom code needed — then handle the social media and ad side so the store actually gets seen.</p>
+        <p>Everything I build gets documented in public: screen-recorded, voiced over, and posted daily across Instagram, TikTok, Facebook, and LinkedIn under one handle — <strong>@aneebdigitals</strong>.</p>
+      </div>
+      <div class="credit-card">
+        <span class="mono">Trained under</span>
+        Learning Shopify, SMM, and Meta & TikTok Ads through <strong>Apnakamao</strong>, under the mentorship of <strong>Malik Waqas Saeed</strong>. Every store and every post carries that foundation forward.
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="services" id="services">
+  <div class="wrap">
+    <div class="eyebrow">Services</div>
+    <h2>Three things, done properly.</h2>
+    <div class="service-grid">
+      <div class="service-card">
+        <span class="num mono">01</span>
+        <h3>Shopify Store Setup</h3>
+        <p>Theme-based store builds — product pages, collections, reviews, trust badges, and checkout, ready to sell.</p>
+      </div>
+      <div class="service-card">
+        <span class="num mono">02</span>
+        <h3>Social Media Marketing</h3>
+        <p>Content planning, posting, and page management across Instagram, TikTok, and Facebook for growing brands.</p>
+      </div>
+      <div class="service-card">
+        <span class="num mono">03</span>
+        <h3>Meta & TikTok Ads</h3>
+        <p>Ad campaigns built to drive real traffic and orders to your store, not just impressions.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="portfolio">
+  <div class="wrap">
+    <div class="eyebrow">Portfolio</div>
+    <h2>Two stores, two categories, one standard.</h2>
+
+    <div class="portfolio-item">
+      <div class="mock">
+        <div class="browser-bar"><span></span><span></span><span></span></div>
+        <div class="store-face">
+          <div class="brand">Aura Organics</div>
+          <div class="swatch"></div>
+        </div>
+      </div>
+      <div class="portfolio-text">
+        <div class="tag">Skincare · Horizon Theme</div>
+        <h3>Aura Organics</h3>
+        <p>A clean, minimal skincare store built to establish a calm, trustworthy first impression for a new brand.</p>
+        <ul class="feature-list">
+          <li>Full Horizon-theme product & collection setup</li>
+          <li>Neutral, credibility-first visual design</li>
+          <li>Launch-ready checkout flow</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="portfolio-item reverse">
+      <div class="mock">
+        <div class="browser-bar"><span></span><span></span><span></span></div>
+        <div class="store-face">
+          <div class="brand">Fatima Silver Palace</div>
+          <div class="swatch"></div>
+        </div>
+      </div>
+      <div class="portfolio-text">
+        <div class="tag">Jewelry · Custom Orders</div>
+        <h3>Fatima Silver Palace</h3>
+        <p>A jewelry store with a stronger conversion setup — built to guide browsers toward a purchase or custom order.</p>
+        <ul class="feature-list">
+          <li>Judge.me reviews & branded collection banners</li>
+          <li>"Shop by Price" navigation & trust badges</li>
+          <li>Custom orders feature for made-to-request pieces</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="ticker-wrap">
+  <div class="ticker">
+    <span><b>●</b> DAY 042 — testing store #3 on Dawn theme</span>
+    <span><b>●</b> DAY 041 — posted reel: how I fix sold-out stock at launch</span>
+    <span><b>●</b> DAY 040 — added custom orders feature to jewelry store</span>
+    <span><b>●</b> DAY 039 — building winning-product research workflow</span>
+    <span><b>●</b> DAY 042 — testing store #3 on Dawn theme</span>
+    <span><b>●</b> DAY 041 — posted reel: how I fix sold-out stock at launch</span>
+    <span><b>●</b> DAY 040 — added custom orders feature to jewelry store</span>
+    <span><b>●</b> DAY 039 — building winning-product research workflow</span>
+  </div>
+</div>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="eyebrow" style="justify-content:center;">Contact</div>
+    <h2>Have a store that needs building?</h2>
+    <p class="lead">Available for Shopify setup, social media management, and ad campaigns. Reply within a day.</p>
+    <div class="contact-links">
+      <a href="https://www.fiverr.com" target="_blank" rel="noopener">Fiverr</a>
+      <a href="https://www.instagram.com/aneebdigitals" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.tiktok.com/@aneebdigitals" target="_blank" rel="noopener">TikTok</a>
+      <a href="https://www.linkedin.com" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://wa.me/" target="_blank" rel="noopener">WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    Aneeb Digitals — Shopify Store Builder &amp; E-commerce Marketing<br>
+    Trained via <span class="mono">Apnakamao</span> under the mentorship of <span class="mono">Malik Waqas Saeed</span>
+  </div>
+</footer>
+
+<script>
+  // rec timer
+  let seconds = 0;
+  const timerEl = document.getElementById('rec-timer');
+  setInterval(() => {
+    seconds++;
+    const h = String(Math.floor(seconds/3600)).padStart(2,'0');
+    const m = String(Math.floor((seconds%3600)/60)).padStart(2,'0');
+    const s = String(seconds%60).padStart(2,'0');
+    timerEl.textContent = `REC ${h}:${m}:${s} — BUILDING IN PUBLIC`;
+  }, 1000);
+
+  // scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('show'); });
+  }, {threshold:0.1});
+  document.querySelectorAll('section, .portfolio-item').forEach(el=>{
+    el.classList.add('reveal');
+    observer.observe(el);
+  });
+</script>
+
+</body>
+</html>
